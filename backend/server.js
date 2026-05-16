@@ -1,3 +1,4 @@
+import { setServers } from "node:dns/promises";
 import express from "express";
 import cors from "cors";
 import cookieParser from "cookie-parser";
@@ -12,6 +13,9 @@ import categoryRoutes from "./routes/categoryRoutes.js";
 import User from "./models/User.js";
 import Category from "./models/Category.js";
 import bcrypt from "bcryptjs";
+
+setServers(["1.1.1.1", "8.8.8.8"]);
+
 connectDB();
 
 dotenv.config();
